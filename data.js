@@ -3,38 +3,39 @@
 // OFFERS: bank-wide credit card offers, as [offer text, "till D Mon YYYY" | "no end date listed"].
 // CARDS: one entry per card. u = upgrades: [name, why, id-or-null]. change = recent change note (optional).
 
-const VERIFIED = "25 Nov 2026";
+const VERIFIED = "2 Dec 2026";
 
 const OFFERS = {
   HDFC:[
-    ["Up to ₹15,000 instant discount at Vijay Sales on EasyEMI","till 30 Nov 2026"],
-    ["Up to ₹8,000 cashback on Lloyd appliances (not on co-branded cards)","till 30 Nov 2026"],
     ["7.5% off (up to ₹3,000) at Reliance Digital on EasyEMI","no end date listed"],
     ["Flat 10% savings on Swiggy Dineout bills","till 31 Dec 2026"],
     ["Up to ₹9,000 off MakeMyTrip flights on EasyEMI","no end date listed"],
-    ["10% off (up to ₹3,000) on domestic stays via Agoda","no end date listed"]],
+    ["10% off (up to ₹3,000) on domestic stays via Agoda","no end date listed"],
+    ["Extra ₹300 off Air India domestic flights (not on co-branded cards)","till 31 Dec 2026"],
+    ["Up to ₹500 off redBus bus bookings (not on co-branded cards)","till 31 Dec 2026"]],
   SBI:[
     ["Up to ₹15,000 instant discount on Apple (full payment or EMI)","till 26 Dec 2026"],
     ["Up to ₹10,000 off Air India bookings with EMI","till 7 Dec 2026"],
-    ["15% off (up to ₹26,000) on select Electrolux products with EMI","till 30 Nov 2026"],
-    ["10% off (up to ₹3,500) at Urban Ladder with EMI","till 30 Nov 2026"],
     ["5% off (up to ₹15,000) at Godrej Interio with EMI, min. ₹50,000","till 16 Dec 2026"],
-    ["10% instant discount on Amazon EMI orders above ₹2,490","no end date listed"]],
+    ["10% instant discount on Amazon EMI orders above ₹2,490","no end date listed"],
+    ["Up to 7.5% off (up to ₹10,000 a month) on Ather with EMI of 6 months or more","till 31 Dec 2026"],
+    ["Up to 7.5% off (up to ₹10,000 a month) on Hero with EMI of 6 months or more","till 31 Dec 2026"]],
   ICICI:[
     ["5% off (up to ₹12,500) at Reliance Digital with EMI, min. ₹10,000","till 31 Dec 2026"],
     ["10% off on Swiggy food orders","till 27 Dec 2026"],
     ["Flat ₹75 off on Swiggy Instamart","till 27 Dec 2026"],
-    ["Up to ₹15,000 instant cashback on MacBook Pro","till 26 Dec 2026"],
+    ["₹15,000 instant cashback on MacBook Pro","till 26 Dec 2026"],
     ["Up to ₹7,000 instant cashback on iPhone 18 Pro and Pro Max","till 26 Dec 2026"],
-    ["Up to ₹10,000 off on Google Pixel 11","till 31 Dec 2026"]],
+    ["Up to ₹10,000 off on Google Pixel 11","till 31 Dec 2026"],
+    ["Up to ₹15,000 off at Vijay Sales with EMI, min. ₹12,500","till 31 Mar 2027"]],
   Axis:[
-    ["10% instant discount on Amazon (up to ₹1,250; ₹1,750 on EMI)","till 30 Nov 2026"],
-    ["15% off flights and hotels on Goibibo","till 30 Nov 2026"],
-    ["Up to 25% instant discount on MakeMyTrip","till 30 Nov 2026"],
-    ["Up to 22.5% instant discount on Samsung","till 30 Nov 2026"],
-    ["Up to 26% instant cashback on LG","till 30 Nov 2026"],
-    ["10% off (up to ₹4,000) on Blue Star with EMI","till 30 Nov 2026"],
-    ["Flat 12% off (up to ₹1,200) on ixigo with EMI","no end date listed"]]
+    ["Flat 20% off (up to ₹20,000) on international flights and hotels on MakeMyTrip","till 30 Dec 2026"],
+    ["Extra ₹3,000 off on Air India","till 31 Dec 2026"],
+    ["Flat 25% off hotels on FabHotels","till 31 Dec 2026"],
+    ["Extra ₹5,000 off PCs and laptops at the Lenovo online store","till 31 Dec 2026"],
+    ["₹5,000 off furniture worth ₹24,999 or more at HomeCentre","till 31 Dec 2026"],
+    ["Extra 10% off Urban Ladder orders above ₹5,000","till 31 Dec 2026"],
+    ["Flat 20% off Ajio orders above ₹999","till 31 Dec 2026"]]
 };
 
 const CARDS = [
@@ -68,19 +69,22 @@ const CARDS = [
  {id:"sbi-simplyclick",bank:"SBI",name:"SimplyCLICK",tier:"Entry",fee:"₹499",waiver:"₹1 lakh a year",lounge:"None",forex:"3.5%",
   for:"A first card for someone who mostly shops online.",
   perks:["10X reward points at partner online brands","5X points on other online spends","₹500 Amazon gift card as a welcome gift","Milestone e-vouchers on annual spends"],
+  change:"From 1 December 2026 SBI Card charges 1% on any single transport payment above ₹30,000, and 1% on all fuel spend in a billing cycle once it passes ₹50,000.",
   u:[["Cashback SBI Card","A flat 5% on almost any online merchant instead of points at partners. Fee ₹999, waived at ₹2 lakh.","sbi-cashback"],["SBI Card PRIME","Adds lounge access and lifestyle benefits. Fee ₹2,999, waived at ₹3 lakh.","sbi-prime"]]},
  {id:"sbi-cashback",bank:"SBI",name:"Cashback SBI Card",tier:"Entry",fee:"₹999",waiver:"₹2 lakh a year",lounge:"None",forex:"3.5%",
   for:"Anyone spending up to about ₹40,000 a month online.",
   perks:["5% cashback on online spends, capped at ₹2,000 a statement cycle","1% cashback on offline spends, capped at ₹2,000","Cashback is credited straight to the statement","No cashback on utilities, rent, wallet loads, gaming, tolls or government payments"],
-  change:"From 1 April 2026 the 5% online cashback is capped at ₹2,000 a cycle (it was ₹5,000 combined), so it stops paying after ₹40,000 of online spend.",
+  change:"From 1 April 2026 the 5% online cashback is capped at ₹2,000 a cycle (it was ₹5,000 combined), so it stops paying after ₹40,000 of online spend. From 1 December 2026 SBI Card charges 1% on any single transport payment above ₹30,000, and 1% on all fuel spend in a billing cycle once it passes ₹50,000.",
   u:[["SBI Card PRIME","Trade cashback for 8 domestic and 4 international lounge visits a year. Fee ₹2,999, waived at ₹3 lakh.","sbi-prime"],["SBI Card ELITE","More lounges, a 1.99% forex markup and movie benefits. Fee ₹4,999.","sbi-elite"]]},
  {id:"sbi-prime",bank:"SBI",name:"SBI Card PRIME",tier:"Mid-premium",fee:"₹2,999",waiver:"₹3 lakh a year",lounge:"8 domestic + 4 international a year",forex:"3.5%",
   for:"Lounge access at a mid-range fee you can waive.",
   perks:["Accelerated points on dining, groceries and departmental stores","Welcome e-gift voucher on joining","Milestone vouchers on annual spends"],
+  change:"From 1 December 2026 SBI Card charges 1% on any single transport payment above ₹30,000, and 1% on all fuel spend in a billing cycle once it passes ₹50,000.",
   u:[["SBI Card ELITE","6 international lounge visits, 1.99% forex markup, movie tickets and up to 50,000 bonus points a year. Fee ₹4,999, waived only at ₹10 lakh.","sbi-elite"]]},
  {id:"sbi-elite",bank:"SBI",name:"SBI Card ELITE",tier:"Premium",fee:"₹4,999",waiver:"₹10 lakh a year",lounge:"8 domestic + 6 international a year",forex:"1.99%",
   for:"Travellers who will use the lounge, movie and milestone benefits.",
   perks:["5X points on dining, groceries and departmental stores","Up to 50,000 bonus points a year across spend milestones","₹5,000 welcome vouchers","Complimentary movie tickets and Priority Pass membership"],
+  change:"From 1 December 2026 SBI Card charges 1% on any single transport payment above ₹30,000, and 1% on all fuel spend in a billing cycle once it passes ₹50,000.",
   u:[["AURUM SBI Card","SBI's invite-only flagship with wider lounge access.",null],["HDFC Diners Club Black Metal","If you spend ₹8 lakh or more a year, a 3.33% reward rate beats ELITE's.","hdfc-dcb"]]},
  {id:"icici-amazon",bank:"ICICI",name:"Amazon Pay ICICI",tier:"Entry",fee:"Lifetime free",waiver:"Not needed",lounge:"None",forex:"1.99%",
   for:"Amazon shoppers, especially Prime members.",
@@ -118,12 +122,13 @@ const CARDS = [
  {id:"axis-atlas",bank:"Axis",name:"Atlas",tier:"Premium",fee:"₹5,000",waiver:"None listed by Axis",lounge:"Domestic + international, by tier",forex:"3.5%",
   for:"Travellers who transfer miles to airlines and hotels.",
   perks:["EDGE Miles on every spend, more on travel bookings","Miles transfer to airline and hotel partners","Milestone miles through Silver, Gold and Platinum tiers"],
-  change:"Axis has reportedly stopped taking new Atlas applications. Existing cardholders keep the card.",
+  change:"Axis has reportedly stopped taking new Atlas applications. From 1 January 2027 mile transfers get worse: 2 EDGE Miles = 1 partner mile for Group A partners and 1:1 for Group B. From 1 July 2027 the renewal fee doubles to ₹10,000 + GST.",
   u:[["Axis Magnus","2% forex markup and higher earn on travel. Fee ₹12,500, waived at ₹25 lakh.","axis-magnus"]]},
  {id:"axis-magnus",bank:"Axis",name:"Magnus",tier:"Super-premium",fee:"₹12,500",waiver:"₹25 lakh a year",lounge:"Domestic + international, tied to spend",forex:"2%",
   for:"Very high spenders who redeem points for travel.",
   perks:["Accelerated EDGE points on Travel EDGE bookings","Points transfer to airline and hotel partners","Lower 3% monthly interest rate, golf and concierge"],
-  u:[["Magnus for Burgundy","Better transfer ratios, with the fee waived for Burgundy account holders.",null]]},
+  change:"Devalued from 1 January 2027: spends above ₹1.5 lakh a month earn 24 points per ₹200, and 5X Travel EDGE points apply only to the first ₹50,000 a month. From 1 April 2027 Magnus points can't be pooled with other Axis cards. From 1 July 2027 the fee rises to ₹15,000 + GST, waived only with a ₹30 lakh Axis relationship value (or a Burgundy Salary account), not by spend.",
+  u:[["Magnus for Burgundy","Higher monthly caps on bonus points. From 1 July 2027 the fee is ₹40,000 + GST, waived only with a ₹75 lakh Axis relationship value.",null]]},
  {id:"amex-mrcc",bank:"Amex",name:"Membership Rewards Credit Card",tier:"Mid",fee:"₹4,500 (₹1,000 first year)",waiver:"₹1.5 lakh a year",lounge:"None",forex:"3.5%",
   for:"Collecting Membership Rewards points through regular monthly use.",
   perks:["1 Membership Rewards point per ₹50","Monthly bonus points for regular transactions","Redeem through the 18 and 24 Karat Gold Collection"],
