@@ -22,8 +22,6 @@ const OFFERS = {
     ["10% instant discount on Flipkart EMI orders of ₹4,990 or more, not on grocery (up to ₹8,500 per card, not on Cashback SBI Card)","till 31 Dec 2026"]],
   ICICI:[
     ["5% off (up to ₹12,500) at Reliance Digital with EMI, min. ₹10,000","till 31 Dec 2026"],
-    ["10% off on Swiggy food orders","till 27 Dec 2026"],
-    ["Flat ₹75 off on Swiggy Instamart","till 27 Dec 2026"],
     ["₹15,000 instant cashback on MacBook Pro","till 26 Dec 2026"],
     ["Up to ₹7,000 instant cashback on iPhone 18 Pro and Pro Max (₹7,000 on EMI, ₹6,000 on full payment)","till 26 Dec 2026"],
     ["Up to ₹10,000 off on Google Pixel (full payment or EMI)","till 31 Dec 2026"],
