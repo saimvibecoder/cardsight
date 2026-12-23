@@ -5,20 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Type your credit card name to see its current offers, benefits and the upgrade worth considering. Covers 27 Indian credit cards.">
 <title>Cardsight</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<meta name="theme-color" content="#0f9e8c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts are self-hosted (SIL Open Font License). The ₹ file is tiny and only loads when ₹ is on screen. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-rupee.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 /* Atlas design system: a teal panel of pills beside a sand stage with a sliding stack of cards.
    Teal and sand alternate down the page; labels are mono caps, headings are Instrument Serif. */
 :root{
   --panel-a:#0f9e8c; --panel-b:#3cc9a4; --teal:linear-gradient(160deg,var(--panel-a),var(--panel-b));
   --sand:#efe9df; --sand-2:#f7f3ec; --line:rgba(16,32,28,.12);
-  --ink:#10201c; --ink-2:#0b2a24; --muted:rgba(16,32,28,.62);
+  --ink:#10201c; --ink-2:#0b2a24; --muted:rgba(16,32,28,.72);
   --pill:rgba(255,255,255,.26);
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:"Instrument Serif","Inter",Georgia,serif;
+  --mono:"JetBrains Mono","Inter",ui-monospace,SFMono-Regular,Menlo,monospace;
   --card-w:min(clamp(210px,21vw,300px),34svh);
   --card-h:calc(var(--card-w) * 1.14);
   --panel-w:42%;
@@ -28,7 +36,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -69,7 +77,7 @@ svg{flex:none}
 
 /* ---------- hero: the carousel ---------- */
 .at{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;overflow:hidden}
-.tags{position:relative;width:var(--panel-w);background:var(--teal);overflow:hidden;
+.tags{position:relative;width:var(--panel-w);user-select:none;-webkit-user-select:none;touch-action:pan-y;background:var(--teal);overflow:hidden;
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
 .list{position:absolute;left:clamp(16px,2.6vw,34px);top:50%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;will-change:transform}
 .list .pill{cursor:pointer}
@@ -82,7 +90,7 @@ svg{flex:none}
 .search{position:relative;display:flex;gap:8px;margin-top:18px;max-width:440px}
 .field{position:relative;flex:1;min-width:0}
 .field svg{position:absolute;left:16px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.field input{width:100%;height:46px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(30,24,14,.06);padding:0 18px 0 42px;font:500 15px var(--sans);color:var(--ink)}
+.field input{width:100%;height:46px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(30,24,14,.06);padding:0 18px 0 42px;font:500 16px var(--sans);color:var(--ink)}
 .field input::placeholder{color:rgba(16,32,28,.4)}
 .field input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--panel-a),0 6px 18px rgba(30,24,14,.08)}
 .search .pill.ink{height:46px;padding:0 20px}
@@ -93,16 +101,17 @@ svg{flex:none}
 .suggest .none{padding:12px;color:var(--muted);font-size:14px}
 .safe{margin-top:10px;color:var(--muted);font-size:10px}
 
-.deckbox{position:relative;flex:1;min-height:calc(var(--card-h) + 44px);cursor:grab}
+.deckbox{position:relative;flex:1;-webkit-user-select:none;user-select:none;min-height:calc(var(--card-h) + 44px);cursor:grab}
 .deckbox.dragging{cursor:grabbing}
 .deck{position:absolute;left:50%;top:50%;width:0;height:0}
 .card{position:absolute;left:calc(var(--card-w) / -2);top:calc(var(--card-h) / -2);width:var(--card-w);height:var(--card-h);border-radius:14px;
-  box-shadow:0 30px 60px rgba(30,24,14,.22);will-change:transform,opacity,filter;color:#fff;user-select:none}
+  box-shadow:0 30px 60px rgba(30,24,14,.22);color:#fff;user-select:none;-webkit-user-select:none}
 .card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 30%,transparent 66%,rgba(0,0,0,.32))}
 .card.metal::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(160deg,rgba(255,255,255,.22),transparent 34%,transparent 66%,rgba(255,255,255,.1)),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 30%,transparent 66%,rgba(0,0,0,.3))}
 .card>*{position:absolute;z-index:2}
 .card .top{left:14px;right:14px;top:14px;display:flex;justify-content:space-between;gap:10px;font:600 9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.card .top span{text-align:right;opacity:.8}
+.card .top b,.card .top span{white-space:nowrap}
+.card .top span{text-align:right;opacity:.8;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .card .emv{left:14px;top:30%;display:flex;align-items:center;gap:8px}
 .card .emv i{display:block;width:34px;height:25px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
   background:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.18) 30% 32%,transparent 32% 68%,rgba(0,0,0,.18) 68% 70%,transparent 70%),linear-gradient(0deg,transparent 45%,rgba(0,0,0,.18) 45% 55%,transparent 55%),linear-gradient(135deg,#efdfae,#b8964f)}
@@ -114,7 +123,7 @@ svg{flex:none}
 .caption b{display:block;font:400 clamp(22px,2vw,28px)/1.1 var(--serif)}
 .caption p{color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.brand{font:400 26px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;min-height:44px;font:400 26px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
 
 /* ---------- sections ---------- */
 section.band{padding:clamp(64px,9vw,112px) 0}
@@ -188,6 +197,17 @@ footer p{color:var(--muted);font-size:14px;max-width:72ch}
 footer p strong{color:var(--ink)}
 footer .mono{margin-top:16px;color:var(--muted)}
 
+@media (max-height:500px) and (min-width:761px){
+  :root{--card-w:176px}
+  .at{height:auto;min-height:0}
+  .intro h1{font-size:32px}
+  .caption{min-height:0}
+}
+/* fingers: every tappable pill at least 44px tall */
+@media (pointer:coarse){
+  .pill{min-height:44px}
+  .bank .pill{min-height:44px}
+}
 @media (max-width:900px){
   .facts,.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols,.how{grid-template-columns:minmax(0,1fr)}
@@ -196,13 +216,26 @@ footer .mono{margin-top:16px;color:var(--muted)}
   .fgrid{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 @media (max-width:760px){
-  :root{--card-w:min(210px,30svh)}
-  .at{flex-direction:column;height:auto;min-height:100svh}
-  .tags{width:auto;height:104px;flex:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
-  .list{flex-direction:row;top:50%;left:50%;margin-top:-20px}
-  .stage{flex:1}
-  .intro{margin-top:18px}
+  /* size the card from the screen height so the whole stack fits on the first screen */
+  :root{--card-w:clamp(150px,calc((100svh - 440px) / 1.14),230px)}
+  .at{flex-direction:column;height:auto;min-height:0}
+  .tags{width:auto;height:76px;flex:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+  .list{flex-direction:row;top:50%;left:50%;margin-top:-22px}
+  .stage{flex:1;padding:12px 18px max(16px,env(safe-area-inset-bottom))}
+  .intro{margin-top:10px}
+  .intro h1{font-size:clamp(27px,7.6vw,34px)}
+  .search{margin-top:12px}
+  .safe{font-size:11px;letter-spacing:.06em}
+  .deckbox{min-height:calc(var(--card-h) + 36px)}
+  .caption{margin-bottom:10px;min-height:0}
+  .caption b{font-size:23px}
+  .bottom{justify-content:center}
+  .bottom .brand{display:none}
   .search .pill.ink{padding:0 16px}
+  .chip,.up .mono,.foot{font-size:11px}
+  .card .top{font-size:10px}
+  .bank .pill small{font-size:10px}
+  .mono{font-size:11.5px}
   .offer{flex-direction:column;align-items:flex-start;gap:8px}
   .changed{grid-template-columns:minmax(0,1fr);gap:10px}
   .changed .chip{justify-self:start}
@@ -350,7 +383,17 @@ CARDS.forEach(c => {
 const one = [...list.children];
 for (let k = 0; k < 2; k++) one.forEach(pl => { const c = pl.cloneNode(true); c.tabIndex = -1; c.setAttribute("aria-hidden", "true"); c.addEventListener("click", () => pl.click()); list.appendChild(c); });
 const pills = [...list.children], cards = [...deck.children];
-const mobile = () => innerWidth <= 760;
+/* measure once (and again on resize or font load), never inside the animation frame */
+let cw = 300, ph = 47, xs = [], isMob = false;
+function measure(){
+  isMob = innerWidth <= 760;
+  const shownCard = cards.find(c => c.style.display !== "none");
+  if (shownCard) cw = shownCard.offsetWidth || cw;
+  else { cards[0].style.display = ""; cw = cards[0].offsetWidth || cw; cards[0].style.display = "none"; }
+  ph = pills[0].offsetHeight + 10;
+  let x = 0; xs = pills.map(pl => { const v = x + pl.offsetWidth / 2; x += pl.offsetWidth + 10; return v; });
+  kick();
+}
 
 /* ---- motion (from the Atlas carousel) ---- */
 const start = byId["hdfc-regalia-gold"] ? byId["hdfc-regalia-gold"].i : 0;
@@ -362,32 +405,46 @@ function pose(d, w){
   return { x:-f*w*.82, y:f*w*.04, s:1-f*.06, r:-f*3, o, blur:Math.min(f,1.4)*2.6, sat:1-Math.min(f,1)*.6, wash:Math.min(f,1)*.38, z:20-Math.round(f*4) };
 }
 function draw(){
-  const w = cards[0].offsetWidth;
   cards.forEach((c, i) => {
     let d = ((i - pos) % N + N) % N; if (d > N - 2.2) d -= N;
-    const p = pose(d, w);
-    c.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s}) rotate(${p.r}deg)`;
-    c.style.opacity = p.o;
+    const p = pose(d, cw);
+    if (p.o < .01) {                                                // off-stage cards leave the page and graphics memory
+      if (c.style.display !== "none") { c.style.display = "none"; c.style.willChange = "auto"; }
+      return;
+    }
+    if (c.style.display === "none") { c.style.display = ""; c.style.willChange = "transform"; }
+    c.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${p.s.toFixed(4)}) rotate(${p.r.toFixed(2)}deg)`;
+    c.style.opacity = p.o.toFixed(3);
     c.style.filter = p.blur ? `blur(${p.blur.toFixed(2)}px) saturate(${p.sat.toFixed(2)}) brightness(${(1+p.wash).toFixed(2)})` : "none";
-    c.style.zIndex = p.z; c.style.visibility = p.o < .01 ? "hidden" : "visible";
+    c.style.zIndex = p.z;
   });
   const loopPos = ((pos % N) + N) % N + N;                     // always inside the middle copy
-  if (mobile()) {
-    let x = 0; const xs = pills.map(pl => { const v = x + pl.offsetWidth / 2; x += pl.offsetWidth + 10; return v; });
+  if (isMob) {
     const i0 = Math.floor(loopPos), fr = loopPos - i0;
-    list.style.transform = `translateX(${-(xs[i0] + fr * (xs[i0+1] - xs[i0]))}px)`;
-  } else { const ph = pills[0].offsetHeight + 10; list.style.transform = `translateY(${-(loopPos * ph + ph / 2)}px)`; }
+    list.style.transform = `translate3d(${(-(xs[i0] + fr * (xs[i0+1] - xs[i0]))).toFixed(1)}px,0,0)`;
+  } else list.style.transform = `translate3d(0,${(-(loopPos * ph + ph / 2)).toFixed(1)}px,0)`;
   const idx = ((Math.round(pos) % N) + N) % N;
   if (idx !== shown) { shown = idx; onActive(idx); }
 }
-let last = performance.now();
-function tick(now){ const dt = Math.min(.05, (now - last) / 1000); last = now;
+/* the loop only runs while something is moving, so an idle page uses no battery */
+let last = 0, running = false;
+function kick(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
+function tick(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!dragging) pos += (target - pos) * (reduce ? 1 : 1 - Math.exp(-dt * (wheeling ? 14 : 9)));
-  draw(); requestAnimationFrame(tick); }
-requestAnimationFrame(tick);
+  const settled = !dragging && !wheeling && Math.abs(target - pos) < .0005;
+  if (settled) pos = target;
+  draw();
+  if (settled) { running = false; return; }
+  requestAnimationFrame(tick);
+}
+cards.forEach(c => { c.style.display = "none"; });             // draw() shows the ones on stage
+measure();
+addEventListener("resize", measure);
+if (document.fonts) document.fonts.ready.then(measure);
 
-const go = d => { target = Math.round(target) + d; };
-function goTo(i){ target = Math.round(target); const d = ((i - target) % N + N) % N; target += d > N / 2 ? d - N : d; }
+const go = d => { target = Math.round(target) + d; kick(); };
+function goTo(i){ target = Math.round(target); const d = ((i - target) % N + N) % N; target += d > N / 2 ? d - N : d; kick(); }
 
 /* the active card: pills, counter, caption, and (after it settles) the details below */
 let renderT = 0;
@@ -403,20 +460,37 @@ function onActive(idx){
 /* drag, tap, trackpad swipe and arrow keys */
 let sx = 0, sp = 0, lx = 0, lt = 0, v = 0, moved = 0;
 deckbox.addEventListener("pointerdown", e => { stopAuto(); dragging = true; deckbox.classList.add("dragging"); deckbox.setPointerCapture(e.pointerId);
-  sx = lx = e.clientX; sp = pos; lt = performance.now(); v = 0; moved = 0; });
-deckbox.addEventListener("pointermove", e => { if (!dragging) return; const w = cards[0].offsetWidth, now = performance.now();
-  pos = sp - (e.clientX - sx) / w; target = pos; moved = Math.max(moved, Math.abs(e.clientX - sx));
-  v = (lx - e.clientX) / w / Math.max(1, now - lt) * 1000; lx = e.clientX; lt = now; });
-const end = () => { if (!dragging) return; dragging = false; deckbox.classList.remove("dragging"); target = Math.round(pos + v * .25);
+  sx = lx = e.clientX; sp = pos; lt = performance.now(); v = 0; moved = 0; kick(); });
+deckbox.addEventListener("pointermove", e => { if (!dragging) return; const now = performance.now();
+  pos = sp - (e.clientX - sx) / cw; target = pos; moved = Math.max(moved, Math.abs(e.clientX - sx));
+  v = (lx - e.clientX) / cw / Math.max(1, now - lt) * 1000; lx = e.clientX; lt = now; });
+const end = () => { if (!dragging) return; dragging = false; deckbox.classList.remove("dragging"); target = Math.round(pos + v * .25); kick();
   if (moved < 6) $("result").scrollIntoView({block:"start"}); };              // a tap on the deck opens the details
 deckbox.addEventListener("pointerup", end); deckbox.addEventListener("pointercancel", end);
+
+/* phones: the pill strip can be swiped too (a swipe never counts as a tap on a pill) */
+const tags = document.querySelector(".tags");
+let tdown = false, tsx = 0, tsp = 0, tmoved = 0, tlx = 0, tlt = 0, tv = 0;
+const pillStep = () => xs.length > 2 * N ? (xs[2 * N] - xs[N]) / N : 120;
+tags.addEventListener("pointerdown", e => { if (!isMob || e.pointerType === "mouse") return;
+  tdown = true; tsx = tlx = e.clientX; tsp = pos; tmoved = 0; tv = 0; tlt = performance.now(); });
+tags.addEventListener("pointermove", e => { if (!tdown) return;
+  const dx = e.clientX - tsx, now = performance.now(); tmoved = Math.max(tmoved, Math.abs(dx));
+  if (tmoved < 8) return;
+  if (!dragging) { dragging = true; stopAuto(); tags.setPointerCapture(e.pointerId); kick(); }
+  pos = tsp - dx / pillStep(); target = pos;
+  tv = (tlx - e.clientX) / pillStep() / Math.max(1, now - tlt) * 1000; tlx = e.clientX; tlt = now; });
+const tend = () => { if (!tdown) return; tdown = false; if (dragging) { dragging = false; target = Math.round(pos + tv * .2); kick(); } };
+tags.addEventListener("pointerup", tend); tags.addEventListener("pointercancel", tend);
+tags.addEventListener("click", e => { if (tmoved >= 8) { e.stopPropagation(); e.preventDefault(); tmoved = 0; } }, true);
+
 let snapT = 0;
 $("stage").addEventListener("wheel", e => {                                        // sideways swipes move the deck; up and down still scroll the page
   if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.target.closest(".suggest")) return;
   e.preventDefault(); stopAuto();
   const px = e.deltaX * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerWidth : 1);
-  target += Math.max(-1.2, Math.min(1.2, px / (cards[0].offsetWidth * .55)));
-  wheeling = true; clearTimeout(snapT); snapT = setTimeout(() => { wheeling = false; target = Math.round(target); }, 130);
+  target += Math.max(-1.2, Math.min(1.2, px / (cw * .55)));
+  wheeling = true; kick(); clearTimeout(snapT); snapT = setTimeout(() => { wheeling = false; target = Math.round(target); kick(); }, 130);
 }, {passive:false});
 let heroVisible = true;
 new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }, {threshold:.35}).observe($("top"));
@@ -425,10 +499,12 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { stopAuto(); go(1); } if (e.key === "ArrowLeft") { stopAuto(); go(-1); }
 });
 
-/* autoplay until the visitor touches anything */
+/* autoplay until the visitor touches anything, scrolls, or leaves the tab */
 let hover = false, auto = !reduce;
-$("top").addEventListener("pointerenter", () => hover = true); $("top").addEventListener("pointerleave", () => hover = false);
+$("top").addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; });
+$("top").addEventListener("pointerleave", () => hover = false);
 function stopAuto(){ auto = false; }
+addEventListener("scroll", () => { if (scrollY > 40) stopAuto(); }, {passive:true});
 setInterval(() => { if (auto && !hover && !dragging && !wheeling && heroVisible && !document.hidden) go(1); }, 2800);
 
 /* ---- search ---- */

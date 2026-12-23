@@ -8,6 +8,7 @@ Live at **https://card-sight.vercel.app**
 
 - `index.html`: the page (design and logic). Rarely changes.
 - `data.js`: all card data and bank offers, plus the `VERIFIED` date. The weekly check edits only this file.
+- `fonts/`, `favicon.svg`, `vercel.json`: self-hosted fonts (SIL Open Font License), the icon, and cache headers. Rarely change.
 
 ## Weekly check (every Wednesday)
 
