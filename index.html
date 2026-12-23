@@ -2,355 +2,524 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Type your credit card name to see its current offers, benefits and the upgrade worth considering. Covers 27 Indian credit cards.">
 <title>Cardsight</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@1,500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: white paper, left-aligned two-column hero with the card as the one colourful object; sections alternate white, ink and blue. */
+/* Atlas design system: a teal panel of pills beside a sand stage with a sliding stack of cards.
+   Teal and sand alternate down the page; labels are mono caps, headings are Instrument Serif. */
 :root{
-  --blue:#5196fe; --blue-ink:#2a6bd8; --blue-soft:#e8f1ff; --orange:#f9754e; --coral:#ff9d8c;
-  --ink:#1b1d20; --paper:#ffffff; --parchment:#f2f1ec; --sand:#e1dfd8; --steel:#6e6e6e; --fog:#a3a3a3; --graphite:#27272a;
-  --on-dark:#ffffff; --on-dark-muted:rgba(255,255,255,.66);
-  --sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif:"Newsreader", "Source Serif 4", Georgia, serif;
-  --r-card:24px; --r-input:12.8px; --shadow:rgba(0,0,0,.1) 0 2px 10px 0;
+  --panel-a:#0f9e8c; --panel-b:#3cc9a4; --teal:linear-gradient(160deg,var(--panel-a),var(--panel-b));
+  --sand:#efe9df; --sand-2:#f7f3ec; --line:rgba(16,32,28,.12);
+  --ink:#10201c; --ink-2:#0b2a24; --muted:rgba(16,32,28,.62);
+  --pill:rgba(255,255,255,.26);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --card-w:min(clamp(210px,21vw,300px),34svh);
+  --card-h:calc(var(--card-w) * 1.14);
+  --panel-w:42%;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
-*{box-sizing:border-box}
-body{margin:0}[hidden]{display:none!important}img{max-width:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1232px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3{font-weight:600;text-wrap:balance}
-button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
-a{color:var(--blue-ink)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.muted{color:var(--steel)}
-.num{font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+svg{flex:none}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 
-.bar{background:var(--blue);color:var(--on-dark);font-size:14px;font-weight:500;text-align:center}
-.bar .wrap{padding-block:12px}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px}
-.brand{font-size:20px;font-weight:500}
-nav{display:flex;gap:28px}
-nav button{border:0;background:none;padding:0;font-weight:500;color:var(--steel)}
-nav button:hover{color:var(--ink)}
-.pill{border-radius:9999px;padding:16px 24px;font-weight:500;border:1px solid transparent;transition:background-color .15s ease-out,border-color .15s ease-out,transform .1s ease-out}
-.pill:active{transform:scale(.98)}
-.ghost{border-color:var(--ink);background:none;padding:12px 20px}
-.ghost:hover{background:var(--parchment)}
-.ember{background:var(--orange);color:var(--on-dark);font-weight:600}
-.ember:hover{background:#f0653c}
+/* ---------- pills (the Atlas pill, used everywhere) ---------- */
+.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;border:0;
+  background:var(--pill);color:var(--ink-2);font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:background-color .35s,transform .35s var(--ease),box-shadow .35s}
+.pill svg{width:15px;height:15px}
+.pill:hover{background:rgba(255,255,255,.42)}
+.pill.on{background:#fff;transform:scale(1.06) translateX(4px);box-shadow:0 10px 24px rgba(4,50,42,.22)}
+.pill.ink{background:var(--ink);color:#fff;box-shadow:none}
+.pill.ink:hover{background:#1f3a33}
+.pill.white{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(30,24,14,.1)}
+.pill.white:hover{background:#fff;transform:translateY(-1px)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:#fff;color:var(--ink);font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.chip svg{width:12px;height:12px}
+.chip.ink{background:var(--ink);color:#fff}
+.chip.line{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.chip.teal{background:var(--teal);color:var(--ink-2)}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-block:48px 80px}
-.copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.tagline{background:var(--ink);color:var(--on-dark);border-radius:var(--r-input);padding:8px 12px;font-size:14px;font-weight:500}
-h1{font-size:clamp(40px,5.2vw,64px);line-height:1.05;letter-spacing:-.06em}
-h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.05em}
-.sub{font-size:18px;line-height:1.43;color:var(--steel);max-width:48ch}
-.search{position:relative;display:flex;flex-wrap:wrap;gap:12px;width:100%;max-width:520px}
-.search input{flex:1 1 220px;min-width:0;font:inherit;letter-spacing:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--fog);border-radius:var(--r-input);padding:16px}
-.search input::placeholder{color:var(--fog)}
-.search input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
-.suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--paper);border:1px solid var(--sand);border-radius:var(--r-input);box-shadow:var(--shadow);padding:4px;z-index:5;max-height:296px;overflow:auto}
-.suggest button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:none;padding:12px;border-radius:8px;text-align:left}
-.suggest button:hover,.suggest button.on{background:var(--parchment)}
-.suggest span{color:var(--steel);font-size:14px;white-space:nowrap}
-.suggest .none{padding:12px;color:var(--steel);font-size:14px}
-.try{font-size:14px;color:var(--steel);display:flex;flex-wrap:wrap;gap:4px 16px}
-.try button{border:0;background:none;padding:0;color:var(--blue-ink);font-weight:500}
-.try button:hover{text-decoration:underline}
-.stage{background:var(--blue-soft);border-radius:var(--r-card);padding:40px;display:grid;gap:24px}
-/* Card art: each bank gets its own colours and pattern, each card can override them, and super-premium cards get a brushed-metal finish. */
-.plastic{--c1:#1b1d20;--c2:#3a3d42;--acc:#f9754e;--cink:#ffffff;aspect-ratio:1.586;max-width:100%;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;color:var(--cink);position:relative;overflow:hidden;isolation:isolate;
-  background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 100%);box-shadow:0 24px 48px -20px rgba(27,29,32,.55),inset 0 1px 0 rgba(255,255,255,.18)}
-.plastic>*{position:relative;z-index:2}
-.stage{container-type:inline-size}
-.plastic{padding:clamp(14px,6cqi,24px)}
-.plastic::before,.plastic::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
-.plastic::after{background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
-.plastic[data-p="stripe"]::before{background:linear-gradient(118deg,transparent 0 52%,var(--acc) 52% 58%,transparent 58% 62%,color-mix(in srgb,var(--acc) 55%,transparent) 62% 64%,transparent 64%)}
-.plastic[data-p="rings"]::before{background:radial-gradient(circle at 92% 108%,transparent 0 22%,rgba(255,255,255,.14) 22% 23%,transparent 23% 34%,rgba(255,255,255,.12) 34% 35%,transparent 35% 46%,rgba(255,255,255,.1) 46% 47%,transparent 47% 58%,rgba(255,255,255,.08) 58% 59%,transparent 59%)}
-.plastic[data-p="arc"]::before{background:radial-gradient(circle at 110% -10%,var(--acc) 0 38%,transparent 38.5%),radial-gradient(circle at 110% -10%,transparent 0 46%,rgba(255,255,255,.16) 46% 47%,transparent 47.5%)}
-.plastic[data-p="chevron"]::before{background:linear-gradient(135deg,transparent 0 60%,rgba(255,255,255,.12) 60% 61%,transparent 61%),linear-gradient(45deg,transparent 0 30%,rgba(255,255,255,.08) 30% 31%,transparent 31%),linear-gradient(160deg,transparent 0 70%,color-mix(in srgb,var(--acc) 70%,transparent) 70%)}
-.plastic[data-p="lines"]::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 85% 50%,rgba(255,255,255,.22),transparent 60%)}
-.plastic[data-p="wave"]::before{background:radial-gradient(120% 60% at 0% 120%,var(--acc) 0 40%,transparent 41%),radial-gradient(140% 70% at 0% 125%,transparent 0 46%,rgba(255,255,255,.18) 46% 47%,transparent 48%)}
-.plastic[data-p="hex"]::before{background:conic-gradient(from 45deg at 80% 50%,rgba(255,255,255,.18) 0 25%,transparent 0 50%,rgba(0,0,0,.18) 0 75%,transparent 0)}
-.plastic[data-p="dots"]::before{background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/12px 12px;-webkit-mask-image:linear-gradient(110deg,transparent 35%,#000 80%);mask-image:linear-gradient(110deg,transparent 35%,#000 80%)}
-.plastic[data-p="band"]::before{background:linear-gradient(180deg,transparent 0 64%,var(--acc) 64% 70%,transparent 70%)}
-.plastic.metal{box-shadow:0 26px 50px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3)}
-.plastic.metal::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.14) 100%)}
-.plastic .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.plastic .bk{font-weight:700;letter-spacing:.01em;font-size:15px;text-transform:uppercase}
-.plastic .tierlbl{font-size:12px;font-weight:500;opacity:.8;letter-spacing:.02em;white-space:nowrap}
-.plastic .mid{display:flex;align-items:center;gap:12px}
-.plastic .chipset{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#efdfae,#b8964f);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.plastic .chipset{background-image:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.18) 30% 32%,transparent 32% 68%,rgba(0,0,0,.18) 68% 70%,transparent 70%),linear-gradient(0deg,transparent 45%,rgba(0,0,0,.18) 45% 55%,transparent 55%),linear-gradient(135deg,#efdfae,#b8964f)}
-.plastic .nfc{width:22px;height:22px;opacity:.85}
-.plastic .nm{font-size:clamp(15px,7cqi,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,.25);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.plastic .dots{font-size:14px;letter-spacing:.18em;opacity:.75;font-variant-numeric:tabular-nums}
-.plastic.swap{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes swap{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.plastic.swap{animation:none}}
-.lines{display:grid;gap:8px;font-size:14px}
-.lines div{display:flex;justify-content:space-between;gap:16px}
-.lines b{font-weight:500;text-align:right}
-.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.r1{animation-delay:.06s}.r2{animation-delay:.12s}.r3{animation-delay:.18s}.r4{animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.rise{animation:none}}
+/* ---------- card art: bank colours + pattern, metal finish on super-premium ---------- */
+.art{--c1:#1b1d20;--c2:#3a3d42;--acc:#3cc9a4;background:linear-gradient(160deg,var(--c1),var(--c2));position:relative;overflow:hidden;isolation:isolate}
+.art::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.art[data-p="stripe"]::before{background:linear-gradient(118deg,transparent 0 52%,var(--acc) 52% 58%,transparent 58% 62%,color-mix(in srgb,var(--acc) 55%,transparent) 62% 64%,transparent 64%)}
+.art[data-p="rings"]::before{background:radial-gradient(circle at 92% 104%,transparent 0 22%,rgba(255,255,255,.14) 22% 23%,transparent 23% 34%,rgba(255,255,255,.12) 34% 35%,transparent 35% 46%,rgba(255,255,255,.1) 46% 47%,transparent 47% 58%,rgba(255,255,255,.08) 58% 59%,transparent 59%)}
+.art[data-p="arc"]::before{background:radial-gradient(circle at 115% -5%,var(--acc) 0 42%,transparent 42.5%),radial-gradient(circle at 115% -5%,transparent 0 52%,rgba(255,255,255,.16) 52% 53%,transparent 53.5%)}
+.art[data-p="chevron"]::before{background:linear-gradient(135deg,transparent 0 60%,rgba(255,255,255,.12) 60% 61%,transparent 61%),linear-gradient(45deg,transparent 0 30%,rgba(255,255,255,.08) 30% 31%,transparent 31%),linear-gradient(160deg,transparent 0 72%,color-mix(in srgb,var(--acc) 70%,transparent) 72%)}
+.art[data-p="lines"]::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 85% 40%,rgba(255,255,255,.22),transparent 60%)}
+.art[data-p="wave"]::before{background:radial-gradient(130% 50% at 0% 112%,var(--acc) 0 40%,transparent 41%),radial-gradient(150% 58% at 0% 116%,transparent 0 46%,rgba(255,255,255,.18) 46% 47%,transparent 48%)}
+.art[data-p="hex"]::before{background:conic-gradient(from 45deg at 80% 40%,rgba(255,255,255,.18) 0 25%,transparent 0 50%,rgba(0,0,0,.18) 0 75%,transparent 0)}
+.art[data-p="dots"]::before{background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/12px 12px;-webkit-mask-image:linear-gradient(150deg,transparent 35%,#000 80%);mask-image:linear-gradient(150deg,transparent 35%,#000 80%)}
+.art[data-p="band"]::before{background:linear-gradient(180deg,transparent 0 40%,var(--acc) 40% 46%,transparent 46%)}
 
-.result{background:var(--parchment);border-radius:var(--r-card);padding:32px;display:grid;gap:32px;scroll-margin-top:24px}
-.eg{font-size:14px;color:var(--steel)}
-.rhead h2{font-size:clamp(28px,3.4vw,40px);line-height:1.13;letter-spacing:-.04em}
-.rhead p{font-size:18px;color:var(--steel);margin-top:8px;max-width:56ch}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.badge{border-radius:var(--r-input);padding:4px 12px;font-size:14px;font-weight:500;background:var(--ink);color:var(--on-dark)}
-.badge.line{background:none;color:var(--ink);border:1px solid var(--ink);padding:3px 11px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fact{padding:0 24px;border-left:1px solid var(--sand);min-width:0}
-.fact:first-child{padding-left:0;border-left:0}
-.fact dt{font-size:14px;color:var(--steel)}
-.fact dd{font-size:20px;font-weight:600;letter-spacing:-.023em;line-height:1.3;margin-top:4px;font-variant-numeric:tabular-nums}
-.changed{background:var(--paper);border:1px solid var(--sand);border-radius:var(--r-input);padding:16px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
-h3{font-size:20px;line-height:1.42;letter-spacing:-.023em;margin-bottom:12px}
-.list{list-style:none;margin:0;padding:0}
-.list li{padding:12px 0;border-top:1px solid var(--sand)}
-.offer{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--sand)}
-.offer span{flex:none;font-size:14px;color:var(--steel);font-variant-numeric:tabular-nums;white-space:nowrap}
-.small{font-size:14px;color:var(--steel);margin-top:12px}
-.live{display:inline-block;margin-top:12px;font-weight:500}
-.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.up{background:var(--paper);border:1px solid transparent;border-radius:var(--r-card);padding:24px;text-align:left;display:grid;gap:8px;align-content:start}
-button.up{transition:border-color .15s ease-out}
-button.up:hover{border-color:var(--blue)}
-.up strong{font-size:18px;font-weight:600}
-.up p{color:var(--steel)}
-.up i{font-style:normal;font-weight:500;color:var(--blue-ink)}
-.foot{font-size:14px;color:var(--steel);border-top:1px solid var(--sand);padding-top:16px}
+/* ---------- hero: the carousel ---------- */
+.at{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;overflow:hidden}
+.tags{position:relative;width:var(--panel-w);background:var(--teal);overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+.list{position:absolute;left:clamp(16px,2.6vw,34px);top:50%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;will-change:transform}
+.list .pill{cursor:pointer}
 
-.stats .wrap{padding-block:80px}
-.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{padding:0 32px;border-left:1px solid var(--sand)}
-.stat:first-child{padding-left:0;border-left:0}
-.stat b{display:block;font-size:clamp(40px,5vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.stat span{display:block;font-size:14px;color:var(--steel);margin-top:8px}
+.stage{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;padding:22px clamp(18px,3vw,30px) max(22px,env(safe-area-inset-bottom));touch-action:pan-y}
+.topline{display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
+.intro{position:relative;z-index:60;margin-top:clamp(14px,4svh,44px);max-width:520px}
+.intro h1{font:400 clamp(30px,min(3.4vw,6svh),50px)/1.02 var(--serif);letter-spacing:-.01em;max-width:20ch}
+.intro h1 em{font-style:italic}
+.search{position:relative;display:flex;gap:8px;margin-top:18px;max-width:440px}
+.field{position:relative;flex:1;min-width:0}
+.field svg{position:absolute;left:16px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.field input{width:100%;height:46px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(30,24,14,.06);padding:0 18px 0 42px;font:500 15px var(--sans);color:var(--ink)}
+.field input::placeholder{color:rgba(16,32,28,.4)}
+.field input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--panel-a),0 6px 18px rgba(30,24,14,.08)}
+.search .pill.ink{height:46px;padding:0 20px}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(30,24,14,.18);padding:6px;max-height:300px;overflow:auto}
+.suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;text-align:left;font-weight:500;font-size:14px}
+.suggest button:hover,.suggest button.on{background:var(--sand)}
+.suggest span{font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.suggest .none{padding:12px;color:var(--muted);font-size:14px}
+.safe{margin-top:10px;color:var(--muted);font-size:10px}
 
-.dark{background:var(--ink);color:var(--on-dark)}
-.dark .wrap{padding-block:80px}
-.sec{font-size:clamp(32px,4vw,48px);line-height:1.13;letter-spacing:-.06em;max-width:20ch;margin-bottom:48px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.how div{border:1px solid var(--graphite);border-radius:var(--r-card);padding:24px}
-.how p{color:var(--on-dark-muted)}
+.deckbox{position:relative;flex:1;min-height:calc(var(--card-h) + 44px);cursor:grab}
+.deckbox.dragging{cursor:grabbing}
+.deck{position:absolute;left:50%;top:50%;width:0;height:0}
+.card{position:absolute;left:calc(var(--card-w) / -2);top:calc(var(--card-h) / -2);width:var(--card-w);height:var(--card-h);border-radius:14px;
+  box-shadow:0 30px 60px rgba(30,24,14,.22);will-change:transform,opacity,filter;color:#fff;user-select:none}
+.card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 30%,transparent 66%,rgba(0,0,0,.32))}
+.card.metal::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(160deg,rgba(255,255,255,.22),transparent 34%,transparent 66%,rgba(255,255,255,.1)),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 30%,transparent 66%,rgba(0,0,0,.3))}
+.card>*{position:absolute;z-index:2}
+.card .top{left:14px;right:14px;top:14px;display:flex;justify-content:space-between;gap:10px;font:600 9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.card .top span{text-align:right;opacity:.8}
+.card .emv{left:14px;top:30%;display:flex;align-items:center;gap:8px}
+.card .emv i{display:block;width:34px;height:25px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+  background:linear-gradient(90deg,transparent 30%,rgba(0,0,0,.18) 30% 32%,transparent 32% 68%,rgba(0,0,0,.18) 68% 70%,transparent 70%),linear-gradient(0deg,transparent 45%,rgba(0,0,0,.18) 45% 55%,transparent 55%),linear-gradient(135deg,#efdfae,#b8964f)}
+.card .emv svg{width:18px;height:18px;opacity:.85}
+.card .nm{left:14px;right:14px;bottom:56px;font:600 clamp(17px,calc(var(--card-w) * .085),24px)/1.08 var(--sans);letter-spacing:-.02em;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.card .chip{left:14px;bottom:14px}
 
-.blue{background:var(--blue);color:var(--on-dark)}
-.blue .wrap{padding-block:80px}
-.blue .sec{margin-bottom:16px}
-.blue .lead{font-size:18px;margin-bottom:40px;max-width:52ch}
-.banks{columns:3 300px;column-gap:16px}
-.bank{break-inside:avoid;background:var(--paper);color:var(--ink);border-radius:var(--r-card);padding:24px;margin-bottom:16px}
-.bank h3{margin-bottom:8px}
-.bank button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;border-top:1px solid var(--sand);background:none;padding:12px 0;text-align:left;font-weight:500}
-.bank button:hover{color:var(--blue-ink)}
-.bank button span{font-weight:400;color:var(--steel);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.caption{position:relative;z-index:40;text-align:center;margin:0 auto 14px;max-width:440px;min-height:64px}
+.caption b{display:block;font:400 clamp(22px,2vw,28px)/1.1 var(--serif)}
+.caption p{color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.brand{font:400 26px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
 
-footer .wrap{padding-block:48px}
-footer p{font-size:14px;color:var(--steel);max-width:76ch}
-footer strong{color:var(--ink);font-weight:600}
+/* ---------- sections ---------- */
+section.band{padding:clamp(64px,9vw,112px) 0}
+.teal{background:var(--teal);color:var(--ink-2)}
+.eyebrow{display:block;color:var(--muted);margin-bottom:14px}
+.teal .eyebrow{color:rgba(11,42,36,.7)}
+.h2{font:400 clamp(36px,4.6vw,60px)/1.02 var(--serif);letter-spacing:-.01em;max-width:18ch}
+.lead{font-size:18px;line-height:1.45;color:var(--muted);max-width:52ch;margin-top:14px}
+.teal .lead{color:rgba(11,42,36,.78)}
 
-@media (max-width:860px){
-  nav{display:none}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:24px 64px}
-  .stage{padding:24px}
-  .result{padding:24px}
-  .facts,.statrow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
-  .fact:nth-child(odd),.stat:nth-child(odd){padding-left:0;border-left:0}
-  .fact,.stat{padding-right:0}
-  .stat{padding-left:24px}
+/* your card */
+#result{scroll-margin-top:12px}
+.res{background:var(--sand-2);border-radius:22px;padding:clamp(22px,4vw,44px);display:grid;gap:36px;box-shadow:0 30px 60px -40px rgba(30,24,14,.35);transition:opacity .25s}
+.res.fade{opacity:.35}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.rhead h2{font:400 clamp(38px,5vw,64px)/1 var(--serif);letter-spacing:-.01em}
+.rhead p{font-size:18px;color:var(--muted);margin-top:10px;max-width:52ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fact{background:#fff;border-radius:14px;padding:16px 18px}
+.fact dt{color:var(--muted)}
+.fact dd{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-top:8px;font-variant-numeric:tabular-nums}
+.changed{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:rgba(15,158,140,.1);border-radius:14px;padding:16px 18px}
+.changed p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.h3{font:400 28px/1.1 var(--serif);margin-bottom:14px}
+.perks{list-style:none;padding:0;display:grid;gap:8px}
+.perks li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border-radius:14px;font-size:15px}
+.perks li svg{width:16px;height:16px;margin-top:3px;color:var(--panel-a)}
+.offers{display:grid;gap:8px}
+.offer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;background:#fff;border-radius:14px;font-size:15px}
+.offer .chip{flex:none;background:var(--sand);font-weight:600}
+.small{font-size:13px;color:var(--muted);margin-top:12px}
+.livelink{margin-top:14px;text-decoration:none}
+.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.up{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:#fff;border:0;border-radius:14px;padding:16px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
+button.up:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(30,24,14,.12)}
+.up .mini{width:52px;height:60px;border-radius:8px;box-shadow:0 8px 16px rgba(30,24,14,.18)}
+.up .mini.none{background:var(--teal)}
+.up strong{display:block;font-size:16px;font-weight:600}
+.up p{color:var(--muted);font-size:14px;margin-top:4px}
+.up .mono{display:inline-block;margin-top:10px;color:var(--ink);font-size:10px}
+.foot{color:var(--muted);border-top:1px solid var(--line);padding-top:16px;font-size:10px}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.how>div{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);border-radius:14px;padding:22px}
+.how .num{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.how .num span:last-child{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff}
+.how .num svg{width:16px;height:16px}
+.how h3{font:400 28px/1.1 var(--serif);margin-bottom:8px}
+.how p{color:rgba(11,42,36,.8);font-size:15px}
+
+/* numbers */
+.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{border-top:1px solid var(--line);padding-top:18px}
+.stat b{display:block;font:400 clamp(56px,7vw,96px)/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);margin-top:12px}
+
+/* all cards */
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 20px;margin-top:48px}
+.bank h3{margin-bottom:12px;color:rgba(11,42,36,.75)}
+.bank div{display:flex;flex-wrap:wrap;gap:8px}
+.bank .pill{padding:10px 14px 10px 12px;white-space:normal;text-align:left;line-height:1.2}
+.bank .pill small{font:500 9px/1 var(--mono);letter-spacing:.1em;opacity:.65;margin-left:2px}
+
+footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
+.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+footer .brand{font-size:34px}
+footer p{color:var(--muted);font-size:14px;max-width:72ch}
+footer p strong{color:var(--ink)}
+footer .mono{margin-top:16px;color:var(--muted)}
+
+@media (max-width:900px){
+  .facts,.statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cols,.how{grid-template-columns:minmax(0,1fr)}
-  .cols{gap:32px}
-  .stats .wrap,.dark .wrap,.blue .wrap{padding-block:64px}
+  .rhead{grid-template-columns:minmax(0,1fr)}
+  .badges{justify-content:flex-start}
+  .fgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:760px){
+  :root{--card-w:min(210px,30svh)}
+  .at{flex-direction:column;height:auto;min-height:100svh}
+  .tags{width:auto;height:104px;flex:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+  .list{flex-direction:row;top:50%;left:50%;margin-top:-20px}
+  .stage{flex:1}
+  .intro{margin-top:18px}
+  .search .pill.ink{padding:0 16px}
+  .offer{flex-direction:column;align-items:flex-start;gap:8px}
+  .changed{grid-template-columns:minmax(0,1fr);gap:10px}
+  .changed .chip{justify-self:start}
 }
 </style>
 </head>
 <body>
 
-<div class="bar"><div class="wrap" id="bar"></div></div>
-<header><div class="wrap">
-  <span class="brand">Cardsight</span>
-  <nav aria-label="Sections"><button type="button" data-go="result">Your card</button><button type="button" data-go="how">How it works</button><button type="button" data-go="cards">All cards</button></nav>
-  <button class="pill ghost" type="button" data-go="cards">Browse cards</button>
-</div></header>
-
-<div class="hero"><div class="wrap">
-  <div class="copy">
-    <span class="tagline rise" id="tagline"></span>
-    <h1 class="rise r1">Know what your credit card <em>really</em> gives you</h1>
-    <p class="sub rise r2">Type the name of your card. See the offers running on it, the benefits you already pay for, and the upgrade worth asking your bank about.</p>
-    <form class="search rise r3" id="form" autocomplete="off">
-      <input id="q" type="text" placeholder="HDFC Regalia Gold" aria-label="Credit card name">
-      <button class="pill ember" type="submit">Check card</button>
-      <div class="suggest" id="suggest" hidden></div>
-    </form>
-    <p class="try rise r4"><span>Try</span><span id="popular" style="display:contents"></span></p>
-    <p class="small rise r4" style="margin-top:0">Card name only. Cardsight never asks for your card number, CVV or OTP.</p>
+<section class="at" id="top" aria-roledescription="carousel" aria-label="Pick a credit card">
+  <div class="tags"><div class="list" id="list" role="group" aria-label="All cards"></div></div>
+  <div class="stage" id="stage">
+    <div class="topline mono"><span id="verified"></span><span id="count" aria-live="off">01 / 27</span></div>
+    <div class="intro">
+      <h1>Know what your credit card <em>really</em> gives you.</h1>
+      <form class="search" id="form" autocomplete="off" role="search">
+        <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="text" placeholder="e.g. HDFC Regalia Gold" aria-label="Credit card name"></label>
+        <button class="pill ink" type="submit">Check</button>
+        <div class="suggest" id="suggest" hidden></div>
+      </form>
+      <p class="safe mono">Card name only. We never ask for your card number, CVV or OTP.</p>
+    </div>
+    <div class="deckbox" id="deckbox"><div class="deck" id="deck"></div></div>
+    <div class="caption" id="caption"></div>
+    <div class="bottom">
+      <a class="brand" href="#top">cardsight</a>
+      <button class="pill white" type="button" data-go="result">See details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+    </div>
   </div>
-  <div class="stage rise r2" id="stage"></div>
-</div></div>
+</section>
 
-<div class="wrap"><div class="result" id="result"></div></div>
+<section class="band" aria-label="Your card"><div class="wrap"><div id="result"></div></div></section>
 
-<div class="stats"><div class="wrap"><div class="statrow" id="stats"></div></div></div>
-
-<section class="dark" id="how"><div class="wrap">
-  <h2 class="sec">Card terms change quietly. Cardsight keeps track</h2>
+<section class="band teal" id="how"><div class="wrap">
+  <span class="eyebrow mono">How it works</span>
+  <h2 class="h2">Card terms change quietly. Cardsight keeps track.</h2>
   <div class="how">
-    <div><h3>Name your card</h3><p>Search by bank or card name. There is no login, and nothing about you or your account is collected.</p></div>
-    <div><h3>See what it gives you</h3><p>Fees, the spend that waives them, lounge access, reward rates and the bank offers running now, each with its end date.</p></div>
-    <div><h3>Find the next card up</h3><p>Every card shows the upgrade path inside the same bank, with what you would gain and what it costs.</p></div>
+    <div><div class="num"><span class="mono">01</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></div>
+      <h3>Name your card</h3><p>Search by bank or card name, or flip through the stack. There is no login, and nothing about you or your account is collected.</p></div>
+    <div><div class="num"><span class="mono">02</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span></div>
+      <h3>See what it gives you</h3><p>Fees, the spend that waives them, lounge access, reward rates and the bank offers running now, each with its end date.</p></div>
+    <div><div class="num"><span class="mono">03</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+      <h3>Find the next card up</h3><p>Every card shows the upgrade path inside the same bank, with what you would gain and what it costs.</p></div>
   </div>
 </div></section>
 
-<section class="blue" id="cards"><div class="wrap">
-  <h2 class="sec">Every card in the database</h2>
+<section class="band" aria-label="Cardsight in numbers"><div class="wrap"><div class="statrow" id="stats"></div></div></section>
+
+<section class="band teal" id="cards"><div class="wrap">
+  <span class="eyebrow mono">All cards</span>
+  <h2 class="h2">Every card in the database.</h2>
   <p class="lead">Pick a card to open it. Fees shown are annual and exclude GST.</p>
   <div class="banks" id="banks"></div>
 </div></section>
 
-<footer><div class="wrap">
-  <p><strong>Please verify before you spend.</strong> Card terms and bank offers change often, sometimes without notice. This data is re-checked once a week, so some details may be out of date. Confirm fees, caps and offer terms on your bank's website or app before relying on them. Cardsight is an independent information tool. It is not affiliated with any bank and does not give financial advice.</p>
+<footer><div class="wrap fgrid">
+  <a class="brand" href="#top">cardsight</a>
+  <div>
+    <p><strong>Please verify before you spend.</strong> Card terms and bank offers change often, sometimes without notice. This data is re-checked once a week, so some details may be out of date. Confirm fees, caps and offer terms on your bank's website or app before relying on them. Cardsight is an independent information tool. It is not affiliated with any bank and does not give financial advice.</p>
+    <p class="mono" id="fverified"></p>
+  </div>
 </div></footer>
 
 <script src="data.js"></script>
 <script>
+(() => {
 const $ = id => document.getElementById(id);
-const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const N = CARDS.length;
+const byId = Object.fromEntries(CARDS.map((c, i) => [c.id, Object.assign(c, {i})]));
 const full = c => c.name.includes(c.bank) ? c.name : c.bank + " " + c.name;
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const free = c => c.fee === "Lifetime free";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 
-function find(q){
-  const words = norm(q).split(" ").filter(Boolean);
-  if(!words.length) return [];
-  return CARDS.map(c => {
-    const hay = norm(c.bank + " " + c.name);
-    const hits = words.filter(w => hay.includes(w)).length;
-    return {c, hits, pre: hay.startsWith(words[0]) ? 1 : 0};
-  }).filter(x => x.hits === words.length || (words.length > 1 && x.hits >= words.length - 1))
-    .sort((a,b) => b.hits - a.hits || b.pre - a.pre).map(x => x.c);
-}
+/* ---- icons ---- */
+const ICON = {
+  bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  food:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11"/>',
+  plane:'<path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16 6.5c1-1 2.6-1.3 3.2-.7s.3 2.2-.7 3.2L14.5 13l1 7.5L14 22l-2.5-7.5L8 18v2.5L6.5 22 5 19l-3-1.5L4.5 16H7z"/>',
+  diamond:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/>',
+  coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3z"/><path d="M14 6v12"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zM12 8c1.5-3 5-3.5 5-1.5S14 8 12 8z"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5"/>',
+  up:'<path d="M7 17 17 7M9 7h8v8"/>'
+};
+const svg = (k, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.card}</svg>`;
+const NFC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a9.5 9.5 0 0 1 0 14M15 2.8a12.5 12.5 0 0 1 0 18.4"/></svg>`;
+const CARD_ICON = {
+  "hdfc-millennia":"bag","hdfc-swiggy":"food","hdfc-tata-neu":"bag","hdfc-regalia-gold":"plane","hdfc-dcb":"diamond","hdfc-infinia":"diamond",
+  "sbi-simplyclick":"bag","sbi-cashback":"coin","sbi-prime":"sofa","sbi-elite":"star",
+  "icici-amazon":"bag","icici-coral":"ticket","icici-rubyx":"globe","icici-sapphiro":"plane","icici-epm":"diamond",
+  "axis-ace":"bolt","axis-flipkart":"bag","axis-atlas":"plane","axis-magnus":"diamond",
+  "amex-mrcc":"star","amex-plat-travel":"plane","amex-reserve":"star",
+  "idfc-millennia":"gift","idfc-select":"gift","idfc-wealth":"gift","hsbc-live":"food","indusind-tiger":"globe"
+};
+const icon = c => CARD_ICON[c.id] || "card";
 
-// Card art. Colours suggest each bank's palette; no logos are used.
+/* ---- card art: colours suggest each bank's palette; no logos are used ---- */
 const BANK_ART = {
-  "HDFC":      {c1:"#0a2463", c2:"#1e4fa3", acc:"#e1262d", p:"stripe"},
-  "SBI":       {c1:"#123c8c", c2:"#5b2a8c", acc:"#2bb3e6", p:"rings"},
-  "ICICI":     {c1:"#6e1214", c2:"#b5361e", acc:"#f37021", p:"arc"},
-  "Axis":      {c1:"#5e0d2b", c2:"#97144d", acc:"#e8b4c8", p:"chevron"},
-  "Amex":      {c1:"#0e4a6b", c2:"#2c7fa8", acc:"#9fd3ea", p:"lines"},
-  "IDFC FIRST":{c1:"#4a0d17", c2:"#9c1d2e", acc:"#e8a33d", p:"wave"},
-  "HSBC":      {c1:"#b0000f", c2:"#e3001b", acc:"#ffffff", p:"hex"},
-  "IndusInd":  {c1:"#5a2412", c2:"#97321f", acc:"#d9a066", p:"dots"}
+  "HDFC":{c1:"#0a2463",c2:"#1e4fa3",acc:"#e1262d",p:"stripe"}, "SBI":{c1:"#123c8c",c2:"#5b2a8c",acc:"#2bb3e6",p:"rings"},
+  "ICICI":{c1:"#6e1214",c2:"#b5361e",acc:"#f37021",p:"arc"}, "Axis":{c1:"#5e0d2b",c2:"#97144d",acc:"#e8b4c8",p:"chevron"},
+  "Amex":{c1:"#0e4a6b",c2:"#2c7fa8",acc:"#9fd3ea",p:"lines"}, "IDFC FIRST":{c1:"#4a0d17",c2:"#9c1d2e",acc:"#e8a33d",p:"wave"},
+  "HSBC":{c1:"#b0000f",c2:"#e3001b",acc:"#ffffff",p:"hex"}, "IndusInd":{c1:"#5a2412",c2:"#97321f",acc:"#d9a066",p:"dots"}
 };
 const CARD_ART = {
-  "hdfc-swiggy":      {c1:"#e2620c", c2:"#ff8a2b", acc:"#3d1d00", p:"band"},
-  "hdfc-tata-neu":    {c1:"#2e1452", c2:"#6a3aa6", acc:"#ff6fae", p:"rings"},
-  "hdfc-regalia-gold":{c1:"#3a2a0d", c2:"#9a7a35", acc:"#f4d98a", p:"stripe"},
-  "hdfc-dcb":         {c1:"#0b0b0c", c2:"#2c2d31", acc:"#c9cbd1", p:"lines", metal:true},
-  "hdfc-infinia":     {c1:"#060607", c2:"#26272b", acc:"#7d8590", p:"lines", metal:true},
-  "sbi-cashback":     {c1:"#0d6e6e", c2:"#1fa38f", acc:"#c8f2e3", p:"rings"},
-  "sbi-elite":        {c1:"#141414", c2:"#3b3324", acc:"#d6b46a", p:"rings"},
-  "icici-amazon":     {c1:"#161d27", c2:"#2c3a4c", acc:"#ff9900", p:"band"},
-  "icici-sapphiro":   {c1:"#0f2a5a", c2:"#2c5aa8", acc:"#a9c8ff", p:"arc"},
-  "icici-epm":        {c1:"#06261d", c2:"#0f5a43", acc:"#cfe9dc", p:"lines", metal:true},
-  "axis-flipkart":    {c1:"#1d5fd6", c2:"#2874f0", acc:"#ffe11b", p:"band"},
-  "axis-atlas":       {c1:"#0d2b4a", c2:"#1f5f7a", acc:"#d7c08a", p:"chevron"},
-  "axis-magnus":      {c1:"#2a0614", c2:"#5e0d2b", acc:"#d8b7c4", p:"chevron", metal:true},
-  "amex-plat-travel": {c1:"#5c6670", c2:"#aeb7bf", acc:"#e9eef2", p:"lines", metal:true},
-  "amex-reserve":     {c1:"#2a3036", c2:"#6f7b86", acc:"#d7dee4", p:"lines", metal:true},
-  "idfc-wealth":      {c1:"#121212", c2:"#3a1f24", acc:"#c9a46a", p:"wave"},
-  "indusind-tiger":   {c1:"#1a1a1a", c2:"#c2541b", acc:"#f4a340", p:"dots"}
+  "hdfc-swiggy":{c1:"#e2620c",c2:"#ff8a2b",acc:"#3d1d00",p:"band"}, "hdfc-tata-neu":{c1:"#2e1452",c2:"#6a3aa6",acc:"#ff6fae",p:"rings"},
+  "hdfc-regalia-gold":{c1:"#3a2a0d",c2:"#9a7a35",acc:"#f4d98a",p:"stripe"}, "hdfc-dcb":{c1:"#0b0b0c",c2:"#2c2d31",acc:"#c9cbd1",p:"lines",metal:true},
+  "hdfc-infinia":{c1:"#060607",c2:"#26272b",acc:"#7d8590",p:"lines",metal:true}, "sbi-cashback":{c1:"#0d6e6e",c2:"#1fa38f",acc:"#c8f2e3",p:"rings"},
+  "sbi-elite":{c1:"#141414",c2:"#3b3324",acc:"#d6b46a",p:"rings"}, "icici-amazon":{c1:"#161d27",c2:"#2c3a4c",acc:"#ff9900",p:"band"},
+  "icici-sapphiro":{c1:"#0f2a5a",c2:"#2c5aa8",acc:"#a9c8ff",p:"arc"}, "icici-epm":{c1:"#06261d",c2:"#0f5a43",acc:"#cfe9dc",p:"lines",metal:true},
+  "axis-flipkart":{c1:"#1d5fd6",c2:"#2874f0",acc:"#ffe11b",p:"band"}, "axis-atlas":{c1:"#0d2b4a",c2:"#1f5f7a",acc:"#d7c08a",p:"chevron"},
+  "axis-magnus":{c1:"#2a0614",c2:"#5e0d2b",acc:"#d8b7c4",p:"chevron",metal:true}, "amex-plat-travel":{c1:"#5c6670",c2:"#aeb7bf",acc:"#e9eef2",p:"lines",metal:true},
+  "amex-reserve":{c1:"#2a3036",c2:"#6f7b86",acc:"#d7dee4",p:"lines",metal:true}, "idfc-wealth":{c1:"#121212",c2:"#3a1f24",acc:"#c9a46a",p:"wave"},
+  "indusind-tiger":{c1:"#1a1a1a",c2:"#c2541b",acc:"#f4a340",p:"dots"}
 };
-const NFC = `<svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11.5 5a9.5 9.5 0 0 1 0 14M15 2.8a12.5 12.5 0 0 1 0 18.4"/></svg>`;
-function stage(c){
-  const a = Object.assign({}, BANK_ART[c.bank] || {}, CARD_ART[c.id] || {});
-  const metal = a.metal || c.tier === "Super-premium";
-  $("stage").innerHTML = `
-    <div class="plastic swap${metal ? " metal" : ""}" data-p="${a.p || "lines"}" style="--c1:${a.c1};--c2:${a.c2};--acc:${a.acc}" role="img" aria-label="Illustration of the ${full(c)} card">
-      <div class="row"><span class="bk">${c.bank}</span><span class="tierlbl">${metal ? "Metal" : c.tier}</span></div>
-      <div class="mid"><div class="chipset"></div>${NFC}</div>
-      <div><div class="nm">${c.name}</div></div></div>
-    <div class="lines"><div><span class="muted">Annual fee</span><b class="num">${c.fee}</b></div>
-      <div><span class="muted">Lounge access</span><b>${c.lounge}</b></div></div>`;
+const artOf = c => { const a = Object.assign({}, BANK_ART[c.bank] || {}, CARD_ART[c.id] || {}); a.metal = a.metal || c.tier === "Super-premium"; return a; };
+const artAttrs = c => { const a = artOf(c); return `data-p="${a.p || "lines"}" style="--c1:${a.c1};--c2:${a.c2};--acc:${a.acc}"`; };
+const feeShort = c => free(c) ? "Lifetime free" : c.fee.split(" (")[0] + " a year";
+
+/* ---- build the pills and the deck ---- */
+const list = $("list"), deck = $("deck"), deckbox = $("deckbox");
+CARDS.forEach(c => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "pill"; b.innerHTML = `${svg(icon(c))}${esc(full(c))}`;
+  b.addEventListener("click", () => { stopAuto(); goTo(c.i); });
+  list.appendChild(b);
+  const a = artOf(c), el = document.createElement("div");
+  el.className = "card art" + (a.metal ? " metal" : "");
+  el.innerHTML = `<div class="top"><b>★ ${esc(c.bank)}</b><span>${a.metal ? "Metal" : esc(c.tier)}</span></div>
+    <div class="emv"><i></i>${NFC}</div><div class="nm">${esc(c.name)}</div><div class="chip">${svg(icon(c))}${esc(feeShort(c))}</div>`;
+  el.setAttribute("role", "img"); el.setAttribute("aria-label", `Illustration of the ${full(c)} card`);
+  el.dataset.p = a.p || "lines"; el.style.cssText = `--c1:${a.c1};--c2:${a.c2};--acc:${a.acc}`;
+  deck.appendChild(el);
+});
+// repeat the pill list three times so it scrolls in a seamless loop
+const one = [...list.children];
+for (let k = 0; k < 2; k++) one.forEach(pl => { const c = pl.cloneNode(true); c.tabIndex = -1; c.setAttribute("aria-hidden", "true"); c.addEventListener("click", () => pl.click()); list.appendChild(c); });
+const pills = [...list.children], cards = [...deck.children];
+const mobile = () => innerWidth <= 760;
+
+/* ---- motion (from the Atlas carousel) ---- */
+const start = byId["hdfc-regalia-gold"] ? byId["hdfc-regalia-gold"].i : 0;
+let pos = reduce ? start : start - 3, target = start, dragging = false, shown = -1, wheeling = false;
+function pose(d, w){
+  if (d >= 0) { const a = Math.min(d, 3);
+    return { x:a*w*.07, y:-a*w*.02, s:1-a*.05, r:a*2.5, o:d > 2.6 ? Math.max(0, 3.4-d) : 1, blur:0, z:30-Math.round(d*4) }; }
+  const f = Math.min(-d, 2), o = f < 1 ? 1-f*.6 : Math.max(0, .4-(f-1)*.4);
+  return { x:-f*w*.82, y:f*w*.04, s:1-f*.06, r:-f*3, o, blur:Math.min(f,1.4)*2.6, sat:1-Math.min(f,1)*.6, wash:Math.min(f,1)*.38, z:20-Math.round(f*4) };
+}
+function draw(){
+  const w = cards[0].offsetWidth;
+  cards.forEach((c, i) => {
+    let d = ((i - pos) % N + N) % N; if (d > N - 2.2) d -= N;
+    const p = pose(d, w);
+    c.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s}) rotate(${p.r}deg)`;
+    c.style.opacity = p.o;
+    c.style.filter = p.blur ? `blur(${p.blur.toFixed(2)}px) saturate(${p.sat.toFixed(2)}) brightness(${(1+p.wash).toFixed(2)})` : "none";
+    c.style.zIndex = p.z; c.style.visibility = p.o < .01 ? "hidden" : "visible";
+  });
+  const loopPos = ((pos % N) + N) % N + N;                     // always inside the middle copy
+  if (mobile()) {
+    let x = 0; const xs = pills.map(pl => { const v = x + pl.offsetWidth / 2; x += pl.offsetWidth + 10; return v; });
+    const i0 = Math.floor(loopPos), fr = loopPos - i0;
+    list.style.transform = `translateX(${-(xs[i0] + fr * (xs[i0+1] - xs[i0]))}px)`;
+  } else { const ph = pills[0].offsetHeight + 10; list.style.transform = `translateY(${-(loopPos * ph + ph / 2)}px)`; }
+  const idx = ((Math.round(pos) % N) + N) % N;
+  if (idx !== shown) { shown = idx; onActive(idx); }
+}
+let last = performance.now();
+function tick(now){ const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!dragging) pos += (target - pos) * (reduce ? 1 : 1 - Math.exp(-dt * (wheeling ? 14 : 9)));
+  draw(); requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+
+const go = d => { target = Math.round(target) + d; };
+function goTo(i){ target = Math.round(target); const d = ((i - target) % N + N) % N; target += d > N / 2 ? d - N : d; }
+
+/* the active card: pills, counter, caption, and (after it settles) the details below */
+let renderT = 0;
+function onActive(idx){
+  const c = CARDS[idx];
+  pills.forEach((pl, j) => pl.classList.toggle("on", j % N === idx));
+  $("count").textContent = `${String(idx+1).padStart(2,"0")} / ${N}`;
+  $("caption").innerHTML = `<b>${esc(full(c))}</b><p>${esc(c.for)}</p>`;
+  const t = CARDS[((Math.round(target) % N) + N) % N];                       // render where the deck is heading, not each card it passes
+  clearTimeout(renderT); renderT = setTimeout(() => render(t), dragging || wheeling ? 260 : 140);
 }
 
-function render(c, isExample){
-  const offers = OFFERS[c.bank];
-  const live = "https://www.google.com/search?q=" + encodeURIComponent(full(c) + " credit card offers official site");
-  const ups = c.u.length ? c.u.map(([n,why,id]) => {
-    const inner = `<strong>${n}</strong><p>${why}</p>` + (id ? `<i>Open this card</i>` : ``);
-    return id ? `<button class="up" type="button" data-id="${id}">${inner}</button>` : `<div class="up">${inner}</div>`;
-  }).join("") : `<div class="up"><strong>You are at the top</strong><p>There is no higher card in this bank's range. Focus on using its benefits fully.</p></div>`;
-  $("result").innerHTML = `
-    <div class="rhead">${isExample ? `<p class="eg" style="font-size:14px;margin:0 0 8px">Example result. Search for your own card above</p>` : ``}
-      <h2>${full(c)}</h2><p>${c.for}</p>
-      <div class="badges"><span class="badge">${c.tier}</span>${free(c) ? `<span class="badge line">No annual fee</span>` : ``}${c.change ? `<span class="badge line">Changed recently</span>` : ``}</div></div>
-    <dl class="facts">
-      <div class="fact"><dt>Annual fee</dt><dd>${c.fee}${free(c) ? "" : " + GST"}</dd></div>
-      <div class="fact"><dt>Fee waived at</dt><dd>${c.waiver}</dd></div>
-      <div class="fact"><dt>Lounge access</dt><dd>${c.lounge}</dd></div>
-      <div class="fact"><dt>Forex markup</dt><dd>${c.forex}</dd></div>
-    </dl>
-    ${c.change ? `<div class="changed"><strong>Recent change</strong><br>${c.change}</div>` : ``}
-    <div class="cols">
-      <div><h3>What you already get</h3><ul class="list">${c.perks.map(p => `<li>${p}</li>`).join("")}</ul></div>
-      <div><h3>Offers running now</h3>
-        ${offers ? offers.map(([t,v]) => `<div class="offer"><div>${t}</div><span>${v}</span></div>`).join("") + `<p class="small">These are ${c.bank} bank-wide credit card offers. Some exclude co-branded cards or need an EMI purchase.</p>`
-                 : `<p class="small" style="margin-top:0">No verified ${c.bank} offers in this week's check. Use the link below for what is live today.</p>`}
-        <a class="live" href="${live}" target="_blank" rel="noopener">Check live ${c.bank} offers</a>
-      </div>
-    </div>
-    <div><h3>Upgrades worth considering</h3><div class="ups">${ups}</div></div>
-    <p class="foot">Last verified ${VERIFIED}. Details are re-checked weekly and may have changed since. Confirm with ${c.bank} before you rely on them.</p>`;
-  stage(c);
-}
+/* drag, tap, trackpad swipe and arrow keys */
+let sx = 0, sp = 0, lx = 0, lt = 0, v = 0, moved = 0;
+deckbox.addEventListener("pointerdown", e => { stopAuto(); dragging = true; deckbox.classList.add("dragging"); deckbox.setPointerCapture(e.pointerId);
+  sx = lx = e.clientX; sp = pos; lt = performance.now(); v = 0; moved = 0; });
+deckbox.addEventListener("pointermove", e => { if (!dragging) return; const w = cards[0].offsetWidth, now = performance.now();
+  pos = sp - (e.clientX - sx) / w; target = pos; moved = Math.max(moved, Math.abs(e.clientX - sx));
+  v = (lx - e.clientX) / w / Math.max(1, now - lt) * 1000; lx = e.clientX; lt = now; });
+const end = () => { if (!dragging) return; dragging = false; deckbox.classList.remove("dragging"); target = Math.round(pos + v * .25);
+  if (moved < 6) $("result").scrollIntoView({block:"start"}); };              // a tap on the deck opens the details
+deckbox.addEventListener("pointerup", end); deckbox.addEventListener("pointercancel", end);
+let snapT = 0;
+$("stage").addEventListener("wheel", e => {                                        // sideways swipes move the deck; up and down still scroll the page
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.target.closest(".suggest")) return;
+  e.preventDefault(); stopAuto();
+  const px = e.deltaX * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerWidth : 1);
+  target += Math.max(-1.2, Math.min(1.2, px / (cards[0].offsetWidth * .55)));
+  wheeling = true; clearTimeout(snapT); snapT = setTimeout(() => { wheeling = false; target = Math.round(target); }, 130);
+}, {passive:false});
+let heroVisible = true;
+new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }, {threshold:.35}).observe($("top"));
+addEventListener("keydown", e => {
+  if (!heroVisible || e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowRight") { stopAuto(); go(1); } if (e.key === "ArrowLeft") { stopAuto(); go(-1); }
+});
 
-const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-function open(id){
-  const c = byId[id]; if(!c) return;
-  render(c, false);
-  $("q").value = full(c); $("suggest").hidden = true;
-  $("result").scrollIntoView({behavior: smooth(), block: "start"});
-}
+/* autoplay until the visitor touches anything */
+let hover = false, auto = !reduce;
+$("top").addEventListener("pointerenter", () => hover = true); $("top").addEventListener("pointerleave", () => hover = false);
+function stopAuto(){ auto = false; }
+setInterval(() => { if (auto && !hover && !dragging && !wheeling && heroVisible && !document.hidden) go(1); }, 2800);
 
+/* ---- search ---- */
+function find(q){
+  const words = norm(q).split(" ").filter(Boolean); if (!words.length) return [];
+  return CARDS.map(c => { const hay = norm(c.bank + " " + c.name); const hits = words.filter(w => hay.includes(w)).length;
+    return {c, hits, pre: hay.startsWith(words[0]) ? 1 : 0}; })
+    .filter(x => x.hits === words.length || (words.length > 1 && x.hits >= words.length - 1))
+    .sort((a, b) => b.hits - a.hits || b.pre - a.pre).map(x => x.c);
+}
 function suggest(){
   const q = $("q").value, box = $("suggest");
-  if(!norm(q)){ box.hidden = true; return; }
-  const list = find(q).slice(0,7);
-  box.innerHTML = list.length ? list.map((c,i) => `<button type="button" data-id="${c.id}" class="${i ? "" : "on"}">${full(c)}<span>${c.fee}</span></button>`).join("")
+  if (!norm(q)) { box.hidden = true; return; }
+  const m = find(q).slice(0, 7);
+  box.innerHTML = m.length ? m.map((c, i) => `<button type="button" data-id="${c.id}" class="${i ? "" : "on"}">${esc(full(c))}<span>${esc(feeShort(c))}</span></button>`).join("")
     : `<div class="none">That card is not in the database yet. Try the bank name, or browse all cards below.</div>`;
   box.hidden = false;
 }
-
-$("q").addEventListener("input", suggest);
-$("q").addEventListener("focus", suggest);
-$("form").addEventListener("submit", e => { e.preventDefault(); const m = find($("q").value)[0]; if(m) open(m.id); else suggest(); });
+function open(id, scroll){
+  const c = byId[id]; if (!c) return;
+  stopAuto(); goTo(c.i); $("q").value = ""; $("suggest").hidden = true; $("q").blur();
+  clearTimeout(renderT); render(c);
+  if (scroll) setTimeout(() => $("result").scrollIntoView({block:"start"}), reduce ? 0 : 380);
+}
+$("q").addEventListener("input", () => { stopAuto(); suggest(); });
+$("q").addEventListener("focus", () => { stopAuto(); suggest(); });
+$("q").addEventListener("keydown", e => {
+  const btns = [...$("suggest").querySelectorAll("button")]; if (!btns.length || !["ArrowDown","ArrowUp"].includes(e.key)) return;
+  e.preventDefault(); let i = btns.findIndex(b => b.classList.contains("on")); i = (i + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
+  btns.forEach((b, j) => b.classList.toggle("on", j === i)); btns[i].scrollIntoView({block:"nearest"});
+});
+$("form").addEventListener("submit", e => { e.preventDefault();
+  const on = $("suggest").querySelector("button.on"); const m = on && !$("suggest").hidden ? byId[on.dataset.id] : find($("q").value)[0];
+  if (m) open(m.id, true); else suggest(); });
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-id]");
-  if(b){ open(b.dataset.id); return; }
-  const g = e.target.closest("[data-go]");
-  if(g){ $(g.dataset.go).scrollIntoView({behavior: smooth(), block: "start"}); return; }
-  if(!e.target.closest("#form")) $("suggest").hidden = true;
+  const b = e.target.closest("[data-id]"); if (b) { open(b.dataset.id, true); return; }
+  const g = e.target.closest("[data-go]"); if (g) { $(g.dataset.go).scrollIntoView({block:"start"}); return; }
+  if (!e.target.closest("#form")) $("suggest").hidden = true;
 });
 
+/* ---- the details ---- */
+let rendered = null;
+function render(c){
+  if (rendered === c.id) return; rendered = c.id;
+  const offers = OFFERS[c.bank];
+  const live = "https://www.google.com/search?q=" + encodeURIComponent(full(c) + " credit card offers official site");
+  const ups = c.u.length ? c.u.map(([n, why, id]) => {
+    const t = id && byId[id];
+    const mini = t ? `<div class="mini art" ${artAttrs(t)}></div>` : `<div class="mini none"></div>`;
+    const inner = `${mini}<div><strong>${esc(n)}</strong><p>${esc(why)}</p>${t ? `<span class="mono">Open this card →</span>` : ``}</div>`;
+    return t ? `<button class="up" type="button" data-id="${id}">${inner}</button>` : `<div class="up">${inner}</div>`;
+  }).join("") : `<div class="up"><div class="mini none"></div><div><strong>You are at the top</strong><p>There is no higher card in this bank's range. Focus on using its benefits fully.</p></div></div>`;
+  const html = `<div class="res">
+    <div class="rhead"><div><span class="eyebrow mono">Your card · ${String(c.i+1).padStart(2,"0")} / ${N}</span>
+      <h2>${esc(full(c))}</h2><p>${esc(c.for)}</p></div>
+      <div class="badges"><span class="chip ink">${svg(icon(c))}${esc(c.tier)}</span>${free(c) ? `<span class="chip teal">${svg("gift")}No annual fee</span>` : ``}${c.change ? `<span class="chip line">${svg("spark")}Changed recently</span>` : ``}</div></div>
+    <dl class="facts">
+      <div class="fact"><dt class="mono">Annual fee</dt><dd>${esc(c.fee)}${free(c) ? "" : " + GST"}</dd></div>
+      <div class="fact"><dt class="mono">Fee waived at</dt><dd>${esc(c.waiver)}</dd></div>
+      <div class="fact"><dt class="mono">Lounge access</dt><dd>${esc(c.lounge)}</dd></div>
+      <div class="fact"><dt class="mono">Forex markup</dt><dd>${esc(c.forex)}</dd></div>
+    </dl>
+    ${c.change ? `<div class="changed"><span class="chip">${svg("spark")}Recent change</span><p>${esc(c.change)}</p></div>` : ``}
+    <div class="cols">
+      <div><h3 class="h3">What you already get</h3><ul class="perks">${c.perks.map(p => `<li>${svg("check", 2.2)}<span>${esc(p)}</span></li>`).join("")}</ul></div>
+      <div><h3 class="h3">Offers running now</h3>
+        ${offers ? `<div class="offers">${offers.map(([t, v]) => `<div class="offer"><span>${esc(t)}</span><span class="chip">${svg("clock")}${esc(v)}</span></div>`).join("")}</div>
+          <p class="small">These are ${esc(c.bank)} bank-wide credit card offers. Some exclude co-branded cards or need an EMI purchase.</p>`
+          : `<p class="small" style="margin-top:0">No verified ${esc(c.bank)} offers in this week's check. Use the link below for what is live today.</p>`}
+        <a class="pill ink livelink" href="${live}" target="_blank" rel="noopener">Check live ${esc(c.bank)} offers ${svg("up", 2)}</a>
+      </div>
+    </div>
+    <div><h3 class="h3">Upgrades worth considering</h3><div class="ups">${ups}</div></div>
+    <p class="foot mono">Last verified ${esc(VERIFIED)}. Re-checked weekly; confirm with ${esc(c.bank)} before you rely on it.</p>
+  </div>`;
+  const box = $("result");
+  if (reduce || !box.firstChild) { box.innerHTML = html; return; }
+  box.firstChild.classList.add("fade");
+  setTimeout(() => { box.innerHTML = html; box.firstChild.classList.add("fade"); requestAnimationFrame(() => box.firstChild.classList.remove("fade")); }, 120);
+}
+
+/* ---- the rest of the page ---- */
 const banks = [...new Set(CARDS.map(c => c.bank))];
-$("bar").textContent = `Offers and card terms last verified ${VERIFIED}. Re-checked every week`;
-$("tagline").textContent = `${CARDS.length} Indian credit cards across ${banks.length} banks`;
-$("popular").innerHTML = ["sbi-cashback","hdfc-millennia","icici-amazon","axis-ace"].map(id => `<button type="button" data-id="${id}">${full(byId[id])}</button>`).join("");
-$("stats").innerHTML = [[CARDS.length,"credit cards covered"],[banks.length,"banks and issuers"],[CARDS.filter(c => c.change).length,"cards with a recent change flagged"],[7,"days between re-checks"]]
-  .map(([n,l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-$("banks").innerHTML = banks.map(b => `<div class="bank"><h3>${b}</h3>${CARDS.filter(c => c.bank === b).map(c => `<button type="button" data-id="${c.id}">${c.name}<span>${c.fee}</span></button>`).join("")}</div>`).join("");
-render(byId["hdfc-regalia-gold"], true);
+$("verified").textContent = `Verified ${VERIFIED}`;
+$("fverified").textContent = `${N} cards · ${banks.length} banks · last verified ${VERIFIED}`;
+$("stats").innerHTML = [[N,"Credit cards covered"],[banks.length,"Banks and issuers"],[CARDS.filter(c => c.change).length,"Cards with a recent change"],[7,"Days between re-checks"]]
+  .map(([n, l]) => `<div class="stat"><b>${n}</b><span class="mono">${l}</span></div>`).join("");
+$("banks").innerHTML = banks.map(b => `<div class="bank"><h3 class="mono">${esc(b)}</h3><div>${CARDS.filter(c => c.bank === b)
+  .map(c => `<button class="pill" type="button" data-id="${c.id}">${svg(icon(c))}<span>${esc(c.name)} <small>${esc(feeShort(c))}</small></span></button>`).join("")}</div></div>`).join("");
+render(CARDS[start]);
+})();
 </script>
 </body>
 </html>
