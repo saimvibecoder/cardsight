@@ -36,6 +36,22 @@ const OFFERS = {
     ["Flat 20% off Ajio orders above ₹999","till 31 Dec 2026"]]
 };
 
+// Hide any offer once its "till" date has passed (end of that day, India time),
+// so ended offers drop off between weekly checks. Lines with no end date stay.
+(function hideEndedOffers(){
+  const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  const now = Date.now();
+  for (const bank of Object.keys(OFFERS)) {
+    const kept = OFFERS[bank].filter(([, v]) => {
+      const m = /^till (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(v);
+      if (!m || !(m[2] in MON)) return true;
+      const endIST = Date.UTC(+m[3], MON[m[2]], +m[1], 23, 59, 59) - 5.5 * 3600 * 1000;
+      return now <= endIST;
+    });
+    if (kept.length) OFFERS[bank] = kept; else delete OFFERS[bank];
+  }
+})();
+
 const CARDS = [
  {id:"hdfc-millennia",bank:"HDFC",name:"Millennia",tier:"Entry",fee:"₹1,000",waiver:"₹1 lakh a year",lounge:"Domestic, spend-linked",forex:"3.5%",
   for:"Online shoppers who buy from the big apps every month.",
