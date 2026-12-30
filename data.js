@@ -3,7 +3,7 @@
 // OFFERS: bank-wide credit card offers, as [offer text, "till D Mon YYYY" | "no end date listed"].
 // CARDS: one entry per card. u = upgrades: [name, why, id-or-null]. change = recent change note (optional).
 
-const VERIFIED = "23 Dec 2026";
+const VERIFIED = "30 Dec 2026";
 
 const OFFERS = {
   HDFC:[
@@ -15,21 +15,18 @@ const OFFERS = {
     ["12% off Air India flights on EMI of 6 months or more, code HDFCEMI (up to ₹2,000 domestic, ₹10,000 international)","till 31 Dec 2026"],
     ["Extra 10% off Ajio Luxe on spends of ₹10,000 or more (not on co-branded cards)","till 31 Dec 2026"]],
   SBI:[
-    ["Up to ₹15,000 instant discount on Apple (full payment or EMI)","till 26 Dec 2026"],
     ["10% instant discount on Amazon EMI orders of ₹5,000 or more (up to ₹8,000 per card, not on Cashback SBI Card)","till 31 Dec 2026"],
     ["Up to 7.5% off (up to ₹10,000 a month) on Ather with EMI of 6 months or more","till 31 Dec 2026"],
     ["Up to 7.5% off (up to ₹10,000 a month) on Hero with EMI of 6 months or more","till 31 Dec 2026"],
     ["10% instant discount on Flipkart EMI orders of ₹4,990 or more, not on grocery (up to ₹8,500 per card, not on Cashback SBI Card)","till 31 Dec 2026"]],
   ICICI:[
     ["5% off (up to ₹12,500) at Reliance Digital with EMI, min. ₹10,000","till 31 Dec 2026"],
-    ["10% off on Swiggy food orders","till 27 Dec 2026"],
-    ["Flat ₹75 off on Swiggy Instamart","till 27 Dec 2026"],
-    ["₹15,000 instant cashback on MacBook Pro","till 26 Dec 2026"],
-    ["Up to ₹7,000 instant cashback on iPhone 18 Pro and Pro Max (₹7,000 on EMI, ₹6,000 on full payment)","till 26 Dec 2026"],
     ["Up to ₹10,000 off on Google Pixel (full payment or EMI)","till 31 Dec 2026"],
-    ["Up to ₹15,000 off at Vijay Sales with EMI, min. ₹12,500","till 31 Mar 2027"]],
+    ["Up to ₹15,000 off at Vijay Sales with EMI, min. ₹12,500","till 31 Mar 2027"],
+    ["Up to ₹12,000 instant cashback on iPhone 18 Pro and Pro Max at Apple authorised stores (full payment or EMI)","till 26 Jan 2027"],
+    ["₹15,000 instant cashback on MacBook Air at Apple authorised stores (full payment or EMI)","till 26 Jan 2027"],
+    ["Up to ₹20,000 off Hisense TVs with EMI, min. ₹17,499","till 31 Mar 2027"]],
   Axis:[
-    ["On MakeMyTrip, Wednesdays only: 15% off select international hotels (up to ₹20,000) and 8% to 20% off international flights (20% is business class only)","till 30 Dec 2026"],
     ["Extra ₹3,000 off Air India business class (₹1,000 off international, ₹300 off domestic)","till 31 Dec 2026"],
     ["Flat 25% off hotels on FabHotels","till 31 Dec 2026"],
     ["Extra ₹5,000 off PCs and laptops at the Lenovo online store","till 31 Dec 2026"],
